@@ -1,3 +1,4 @@
+# Creating Instance that lives in a private subnet - with communication only via Bastion Host
 resource "aws_instance" "private-ec2" {
   ami                    = "ami-0532be01f26a3de55"
   instance_type          = "t3.micro"
@@ -13,8 +14,7 @@ key_name = aws_key_pair.ssh_key.key_name
   }
 }
 
-
-
+# SG for Private Instance
 resource "aws_security_group" "private_ec2_sg" {
   name        = "private_ec2_sg"
   description = "Allow SSH from baston ssh"
