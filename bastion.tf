@@ -2,7 +2,7 @@
 resource "aws_instance" "bastion-ec2" {
   ami                         = "ami-0532be01f26a3de55"
   instance_type               = "t3.micro"
-  key_name = aws_key_pair.ssh_key.key_name
+  key_name                    = aws_key_pair.ssh_key.key_name
   subnet_id                   = aws_subnet.my_public_subnet.id
   associate_public_ip_address = true
 
